@@ -41,6 +41,31 @@ class UsoiaController {
             res.json({ message: 'Removido com sucesso!' });
         });
     }
+
+    static overview(req, res) {
+        UsoiaModel.overview((err, results) => {
+            if (err) return res.status(500).json({ error: err.message });
+            const riscos = {
+                Alto: 0,
+                Médio: 0,
+                Baixo: 0,
+                Total: 0
+            };
+            results.forEach((r) => {
+                if (r.nivelRisco == 'Alto') {
+                    riscos.Alto++;
+                    riscos.Total++;
+                } else if (r.nivelRisco == 'Medio') {
+                    riscos.Médio++;
+                    riscos.Total++;
+                } else if (r.nivelRisco == 'Baixo') {
+                    riscos.Baixo++;
+                    riscos.Total++;
+                }
+            });
+            res.json(riscos);
+        });
+    }
 }
 
 module.exports = UsoiaController;

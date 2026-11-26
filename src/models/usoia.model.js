@@ -20,6 +20,9 @@ class UsoiaModel {
     static async delete(id, callback) {
         db.query('DELETE FROM usoia WHERE id = ?', [id], callback);
     }
+    static async overview(callback) {
+        db.query('SELECT nivelRisco FROM usoia', callback);
+    }
 }
 
 module.exports = UsoiaModel;

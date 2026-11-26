@@ -36,6 +36,11 @@ class UsuarioController {
     static deletar(req, res) {
         const { id } = req.params;
         UsuarioModel.delete(id, (err, results) => {
+            if (err?.code === 'ER_ROW_IS_REFERENCED_2') {
+                return res.status(409).json({
+                    message: 'Não é possível excluir o usuário porque existem registros de uso vinculados.'
+                });
+            }
             if (err) return res.status(500).json({ error: err.message });
             if (results.affectedRows === 0) return res.status(404).json({ message: 'Registro não encontrado.' });
             res.json({ message: 'Removido com sucesso!' });
