@@ -88,6 +88,9 @@ npm run dev
 - ### Listar todos os usuários:
 ![GET](docs/get_user.png)
 
+- ### Buscar usuário por ID:
+![GET](docs/get_user_id.png)
+
 - ### Cadastrar um novo usuário:
 ![POST](docs/post_user.png)
 
@@ -103,8 +106,23 @@ npm run dev
 - ### Login negado:
 ![POST](docs/login_denied.png)
 
-- ### Remover uma ocorrência de resíduo:
-![DELETE](docs/delete_waste.png)
+- ### Listar todas as ocorrências de uso de IA:
+![GET](docs/get_uso.png)
+
+- ### Buscar ocorrência de uso de IA por ID:
+![GET](docs/get_uso_id.png)
+
+- ### Cadastrar uma ocorrência de uso de IA:
+![POST](docs/post_uso.png)
+
+- ### Atualizar uma ocorrência de uso de IA:
+![PUT](docs/put_uso.png)
+
+- ### Remover uma ocorrência de uso de IA:
+![DELETE](docs/delete_uso.png)
+
+- ### Resumo:
+![GET](docs/overview.png)
 
 ## Diagrama de classes e MER DER conceitual:
 ![DC](docs/DC3.png)
